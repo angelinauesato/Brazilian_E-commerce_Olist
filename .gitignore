@@ -3,3 +3,9 @@
 target/
 dbt_packages/
 logs/
+
+# local postgres target
+profiles.yml
+.env
+data/
+.venv/

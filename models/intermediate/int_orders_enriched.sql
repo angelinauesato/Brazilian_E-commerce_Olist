@@ -46,8 +46,8 @@ int_orders_enriched as (
         r.total_reviews,
 
         -- Logistics Business Logic
-        datediff('day', o.purchased_at, o.delivered_at) as actual_delivery_time_days,
-        datediff('day', o.delivered_at, o.estimated_delivery_at) as delivery_sla_delta_days,
+        (o.delivered_at::date - o.purchased_at::date) as actual_delivery_time_days,
+        (o.estimated_delivery_at::date - o.delivered_at::date) as delivery_sla_delta_days,
         case 
             when o.delivered_at > o.estimated_delivery_at then 1 
             else 0 

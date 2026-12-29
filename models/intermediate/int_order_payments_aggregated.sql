@@ -3,14 +3,14 @@ with payments as (
     select 
         order_id,
         cast(
-            payment_method_sequence as number
+            payment_method_sequence as integer
         ) as payment_method_sequence,
         payment_method,
         cast(
-            installment_count as number
+            installment_count as integer
         ) as installment_count,
         cast(
-            payment_amount as number(10,2)
+            payment_amount as numeric(10,2)
         ) as payment_amount
 
     from {{ ref('stg_order_payments') }}
