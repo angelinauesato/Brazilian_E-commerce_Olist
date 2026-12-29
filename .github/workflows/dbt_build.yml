@@ -1,0 +1,81 @@
+name: dbt build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  dbt-build:
+    name: dbt build
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: dbt_olist
+          POSTGRES_PASSWORD: dbt_olist
+          POSTGRES_DB: olist
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dbt_olist -d olist"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      OLIST_PG_HOST: 127.0.0.1
+      OLIST_PG_PORT: "5432"
+      OLIST_PG_DATABASE: olist
+      OLIST_PG_USER: dbt_olist
+      OLIST_PG_PASSWORD: dbt_olist
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dbt
+        run: pip install -r requirements.txt
+
+      - name: Download Olist dataset
+        env:
+          KAGGLE_USERNAME: ${{ secrets.KAGGLE_USERNAME }}
+          KAGGLE_KEY: ${{ secrets.KAGGLE_KEY }}
+        run: |
+          mkdir -p data
+          if [ -n "$KAGGLE_KEY" ]; then
+            pip install kaggle
+            kaggle datasets download -d olistbr/brazilian-ecommerce -p data --unzip
+          else
+            echo "Kaggle secrets not set; downloading from public mirror"
+            base=https://raw.githubusercontent.com/Ashtauhid/Brazilian-Ecommerce-Dataset-by-Olist/main/Dataset
+            for f in olist_customers_dataset.csv olist_geolocation_dataset.csv \
+                     olist_order_items_dataset.csv olist_order_payments_dataset.csv \
+                     olist_order_reviews_dataset.csv olist_orders_dataset.csv \
+                     olist_products_dataset.csv olist_sellers_dataset.csv \
+                     product_category_name_translation.csv; do
+              curl -sSL --retry 3 -o "data/$f" "$base/$f"
+            done
+          fi
+
+      - name: Load raw tables into Postgres
+        run: |
+          python scripts/load_raw_postgres.py --data-dir data \
+            --dsn "postgresql://${OLIST_PG_USER}:${OLIST_PG_PASSWORD}@${OLIST_PG_HOST}:${OLIST_PG_PORT}/${OLIST_PG_DATABASE}"
+
+      - name: Configure profile
+        run: cp profiles.yml.example profiles.yml
+
+      - name: dbt deps
+        run: dbt deps
+
+      - name: dbt build
+        run: dbt build

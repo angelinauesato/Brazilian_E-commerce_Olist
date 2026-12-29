@@ -1,4 +1,6 @@
 # 🇧🇷 Olist: Brazilian E-Commerce Analytics Pipeline🎯
+
+![dbt build](https://github.com/angelinauesato/Brazilian_E-commerce_Olist/actions/workflows/dbt_build.yml/badge.svg)
 ## 🎯Project Goal
  The objective of this project is to analyze the logistics performance and customer satisfaction of the Brazilian e-commerce giant, [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data). By transforming raw transactional data into a curated Star Schema, we enable deep-dive insights into delivery efficiency, seller performance, and geographic trends.
 ## 🏗 Data Architecture & Tech Stack
