@@ -7,10 +7,10 @@ UTIL_DB/ PUBLIC/MY_INTERNAL_STAGE/olist
 */
 
 
-CREATE OR REPLACE FILE FORMAT olist_db.raw_olist.COMMACOLSEP_ONEHEADROW 
+CREATE OR REPLACE FILE FORMAT olist_db.raw_olist.COMMACOLSEP_ONEHEADROW
     TYPE = 'CSV'
-    FIELD_DELIMITER = ',' 
-    SKIP_HEADER = 1 
+    FIELD_DELIMITER = ','
+    SKIP_HEADER = 1
     FIELD_OPTIONALLY_ENCLOSED_BY = '"' -- This handles the "rio de janeiro, brasil" issue
     EMPTY_FIELD_AS_NULL = TRUE
     ERROR_ON_COLUMN_COUNT_MISMATCH = FALSE -- Optional: helps if rows have trailing commas

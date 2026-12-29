@@ -34,7 +34,7 @@ stg_users as (
                 order by zip_code_prefix desc -- A consistent tie-breaker
             ) as rn
         from renamed
-    ) ranked
+    ) as ranked
     where rn = 1
 
 )

@@ -1,6 +1,6 @@
 {% macro clean_city_names(column_name) %}
-    
-    case 
+
+    case
         when {{ column_name }} is null then null
 
         {% set clean_logic %}
@@ -46,7 +46,7 @@
         when {{ clean_logic }} = 'poa' then 'porto alegre'
         when {{ clean_logic }} = 'portoferreira' then 'porto ferreira'
         when {{ clean_logic }} = 'vendas@creditparts.com.br' then 'curitiba'
-        
+
         -- Handling multiple typos with IN
         when {{ clean_logic }} in ('arco', 'arcos', 'arcoverde') then 'arco verde'
         when {{ clean_logic }} in ('ribeirao pretp', 'riberao preto', 'robeirao preto') then 'ribeirao preto'
@@ -56,8 +56,8 @@
         when {{ clean_logic }} = 'sao miguel do oeste' then 'sao miguel d''oeste'
         when {{ clean_logic }} in ('s jose do rio preto', 'sao jose do rio pret') then 'sao jose do rio preto'
         when {{ clean_logic }} in ('sp', 'são paulo', 'sao  paulo', 'sao paluo', 'sao paulo sp', 'sao pauo', 'sao paulop') then 'sao paulo'
-        when {{ clean_logic }} in ('sbc', 'sao bernardo do capo') then 'sao bernardo do campo' 
-        
+        when {{ clean_logic }} in ('sbc', 'sao bernardo do capo') then 'sao bernardo do campo'
+
         -- Default: use the cleaned version of the string
         else {{ clean_logic }}
     end

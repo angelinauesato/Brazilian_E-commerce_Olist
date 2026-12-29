@@ -5,7 +5,7 @@
  The objective of this project is to analyze the logistics performance and customer satisfaction of the Brazilian e-commerce giant, [Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce/data). By transforming raw transactional data into a curated Star Schema, we enable deep-dive insights into delivery efficiency, seller performance, and geographic trends.
 ## 🏗 Data Architecture & Tech Stack
  This project follows the Medallion Architecture principles, utilizing a modular flow within dbt Cloud and Snowflake.
- 
+
 ### The Transformation Flow:
 1. **Staging** (stg_): Atomic cleaning of raw data. This includes renaming columns to snake_case, casting data types (Timestamps), and utilizing custom macros for **Identity Resolution** and **City Name Standardizatio**n.
 
@@ -18,7 +18,7 @@ Data Warehouse: Snowflake
 
 **Transformation Tool:** dbt (dbt Cloud)
 
-**dbt Packages:** 
+**dbt Packages:**
 * dbt_utils: Used for surrogate key generation and advanced testing.
 
 * codegen: Used to automate the creation of staging base models and YAML files.

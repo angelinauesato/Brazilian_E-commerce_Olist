@@ -68,8 +68,9 @@ jobs:
 
       - name: Load raw tables into Postgres
         run: |
-          python scripts/load_raw_postgres.py --data-dir data \
-            --dsn "postgresql://${OLIST_PG_USER}:${OLIST_PG_PASSWORD}@${OLIST_PG_HOST}:${OLIST_PG_PORT}/${OLIST_PG_DATABASE}"
+          DSN="postgresql://${OLIST_PG_USER}:${OLIST_PG_PASSWORD}"
+          DSN="${DSN}@${OLIST_PG_HOST}:${OLIST_PG_PORT}/${OLIST_PG_DATABASE}"
+          python scripts/load_raw_postgres.py --data-dir data --dsn "$DSN"
 
       - name: Configure profile
         run: cp profiles.yml.example profiles.yml
@@ -79,3 +80,52 @@ jobs:
 
       - name: dbt build
         run: dbt build
+
+  lint:
+    name: lint
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_USER: dbt_olist
+          POSTGRES_PASSWORD: dbt_olist
+          POSTGRES_DB: olist
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U dbt_olist -d olist"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      OLIST_PG_HOST: 127.0.0.1
+      OLIST_PG_PORT: "5432"
+      OLIST_PG_DATABASE: olist
+      OLIST_PG_USER: dbt_olist
+      OLIST_PG_PASSWORD: dbt_olist
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dbt and linters
+        run: pip install -r requirements.txt -r requirements-dev.txt
+
+      - name: Configure profile
+        run: cp profiles.yml.example profiles.yml
+
+      - name: dbt deps
+        run: dbt deps
+
+      - name: yamllint
+        run: yamllint .
+
+      - name: sqlfluff
+        run: sqlfluff lint models

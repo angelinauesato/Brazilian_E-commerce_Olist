@@ -1,8 +1,8 @@
 with source as (
 
     select
-        {{ trim_quotes_all(source('olist_raw', 'olist_geolocation')) }} 
-    
+        {{ trim_quotes_all(source('olist_raw', 'olist_geolocation')) }}
+
     from {{ source('olist_raw', 'olist_geolocation') }}
 
 ),

@@ -43,7 +43,7 @@ sources:
                   arguments:
                     to: source('olist_raw', 'olist_products')
                     field: product_id
-              
+
       - name: olist_customers
         columns:
           - name: customer_id

@@ -16,8 +16,9 @@ models:
         description: "Track in which stage is the order."
         tests:
           - accepted_values:
-              arguments: 
-                values: ['unavailable', 'delivered', 'canceled', 'shipped', 'invoiced', 'created', 'processing','approved']
+              arguments:
+                values: ['unavailable', 'delivered', 'canceled', 'shipped', 'invoiced',
+                         'created', 'processing', 'approved']
 
       - name: user_id
         data_type: varchar
