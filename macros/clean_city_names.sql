@@ -5,10 +5,10 @@
 
         {% set clean_logic %}
             trim(
-                split(
-                    split(
-                        split(
-                            split(
+                split_part(
+                    split_part(
+                        split_part(
+                            split_part(
                                 regexp_replace(
                                     regexp_replace(
                                         regexp_replace(
@@ -19,11 +19,11 @@
                                             '[íï]', 'i'),
                                         '[óòôõ]', 'o'),
                                     '[úùû]', 'u'),
-                                    '[ç]', 'c'),
-                            '/')[0], 
-                        '-')[0],
-                    ',')[0],
-                '\\')[0]
+                                '[ç]', 'c'),
+                        '/', 1),
+                    '-', 1),
+                ',', 1),
+            '\\', 1)
             )
         {% endset %}
 

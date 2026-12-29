@@ -14,7 +14,7 @@ stg_orders as (
         cast(order_approved_at as timestamp) as approved_at,
         cast(order_delivered_carrier_date as timestamp) as shipped_at,
         cast(order_delivered_customer_date as timestamp) as delivered_at,
-        to_date(order_estimated_delivery_date) as estimated_delivery_at
+        cast(order_estimated_delivery_date as date) as estimated_delivery_at
 
     from source
 

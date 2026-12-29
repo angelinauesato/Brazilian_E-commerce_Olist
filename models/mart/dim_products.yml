@@ -27,7 +27,7 @@ models:
         tests:
           - accepted_values:
               arguments: 
-                values: ['heavy', 'medium', 'light']
+                values: ['heavy/bulky', 'medium', 'light']
 
       - name: listing_quality
         data_type: varchar

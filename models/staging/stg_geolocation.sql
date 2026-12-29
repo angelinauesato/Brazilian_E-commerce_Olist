@@ -11,8 +11,8 @@ stg_geolocation as (
 
     select
         geolocation_zip_code_prefix as zip_code_prefix,
-        geolocation_lat as latitude,
-        geolocation_lng as longitude,
+        cast(geolocation_lat as numeric) as latitude,
+        cast(geolocation_lng as numeric) as longitude,
         {{ clean_city_names('geolocation_city') }} as city,
         geolocation_state as state_code
 

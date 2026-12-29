@@ -18,13 +18,24 @@ renamed as (
 stg_users as (
 
     select
-        *
-    from renamed
-    -- This ensures exactly one row per user_id for the snapshot
-    qualify row_number() over (
-        partition by user_id 
-        order by zip_code_prefix desc -- A consistent tie-breaker
-    ) = 1
+        user_id,
+        zip_code_prefix,
+        city,
+        state_code
+    from (
+        select
+            user_id,
+            zip_code_prefix,
+            city,
+            state_code,
+            -- This ensures exactly one row per user_id for the snapshot
+            row_number() over (
+                partition by user_id
+                order by zip_code_prefix desc -- A consistent tie-breaker
+            ) as rn
+        from renamed
+    ) ranked
+    where rn = 1
 
 )
 
