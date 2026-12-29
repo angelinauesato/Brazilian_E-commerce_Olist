@@ -55,3 +55,27 @@ $$\text{Perfect Order Rate} = \left( \frac{\text{Total Perfect Orders}}{\text{To
 
 5. Build the entire warehouse: dbt build.
 
+### Running locally on Postgres
+
+The models are portable between Snowflake (dbt Cloud) and a local Postgres target.
+
+1. Create a Postgres database (e.g. `olist`) owned by a login role (e.g. `dbt_olist`).
+2. Copy `profiles.yml.example` to `profiles.yml` and export the connection variables:
+
+   export OLIST_PG_HOST=127.0.0.1
+   export OLIST_PG_PORT=5433
+   export OLIST_PG_DATABASE=olist
+   export OLIST_PG_USER=dbt_olist
+   export OLIST_PG_PASSWORD=...
+
+3. Download the 9 CSV files from the Kaggle dataset into `data/`.
+4. Load the raw tables into the `raw_olist` schema:
+
+   python scripts/load_raw_postgres.py --data-dir data \
+     --dsn "postgresql://$OLIST_PG_USER:$OLIST_PG_PASSWORD@$OLIST_PG_HOST:$OLIST_PG_PORT/$OLIST_PG_DATABASE"
+
+5. Install the packages and build everything (models, tests, snapshot):
+
+   dbt deps && dbt build
+
+`profiles.yml`, `.env`, `data/` and `.venv/` are gitignored.
