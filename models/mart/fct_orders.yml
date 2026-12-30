@@ -14,7 +14,7 @@ models:
         tests:
           - not_null
           - relationships:
-              arguments: 
+              arguments:
                 to: ref('dim_dates')
                 field: sk_date
       - name: purchased_at
@@ -23,17 +23,17 @@ models:
       - name: customer_zip_code
         data_tests:
           - not_null
-          
+
       - name: gmv
         description: "Gross Merchandise Value. Must be positive."
         tests:
           - dbt_utils.expression_is_true:
-                arguments: 
-                  expression: ">= 0"
+              arguments:
+                expression: ">= 0"
 
       - name: is_perfect_order
         description: "Binary flag for high-quality fulfillment."
         tests:
           - accepted_values:
-              arguments: 
+              arguments:
                 values: [0, 1]

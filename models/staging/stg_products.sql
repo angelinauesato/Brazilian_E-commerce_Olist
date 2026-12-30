@@ -11,7 +11,8 @@ stg_products as (
 
         -- Fixing typos and clarifying metadata
         cast(product_name_lenght as integer) as name_character_count,
-        cast(product_description_lenght as integer) as description_character_count,
+        cast(product_description_lenght as integer)
+            as description_character_count,
         cast(product_photos_qty as integer) as photo_count,
 
         -- Physical dimensions (Crucial for logistics)

@@ -2,7 +2,7 @@ use role accountadmin;
 
 create database olist_db;
 
-create role olist_role; 
+create role olist_role;
 
 show grants on warehouse dbt_wh;
 

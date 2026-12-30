@@ -26,7 +26,7 @@ models:
         description: Shippment category based in weight.
         tests:
           - accepted_values:
-              arguments: 
+              arguments:
                 values: ['heavy/bulky', 'medium', 'light']
 
       - name: listing_quality
@@ -34,5 +34,5 @@ models:
         description: Listing quality depends on how many photos the product has.
         tests:
           - accepted_values:
-              arguments: 
+              arguments:
                 values: ['high_quality_listing', 'basic_listing']

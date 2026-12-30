@@ -37,12 +37,13 @@ fct_orders as (
         ord.total_reviews,
 
         -- Derived Business Logic (The "Perfect Order")
-        case 
-            when ord.order_status = 'delivered' 
-             and ord.is_late_delivery = 0 
-             and ord.avg_rating_score = 5 
-            then 1 
-            else 0 
+        case
+            when
+                ord.order_status = 'delivered'
+                and ord.is_late_delivery = 0
+                and ord.avg_rating_score = 5
+                then 1
+            else 0
         end as is_perfect_order
 
     from orders_enriched as ord

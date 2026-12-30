@@ -8,7 +8,7 @@ payments as (
 
 reviews as (
     -- We aggregate reviews in case one order has multiple review entries
-    select 
+    select
         order_id,
         avg(rating_score) as avg_rating_score,
         count(review_id) as total_reviews
@@ -46,17 +46,19 @@ int_orders_enriched as (
         r.total_reviews,
 
         -- Logistics Business Logic
-        (o.delivered_at::date - o.purchased_at::date) as actual_delivery_time_days,
-        (o.estimated_delivery_at::date - o.delivered_at::date) as delivery_sla_delta_days,
-        case 
-            when o.delivered_at > o.estimated_delivery_at then 1 
-            else 0 
+        (o.delivered_at::date - o.purchased_at::date)
+            as actual_delivery_time_days,
+        (o.estimated_delivery_at::date - o.delivered_at::date)
+            as delivery_sla_delta_days,
+        case
+            when o.delivered_at > o.estimated_delivery_at then 1
+            else 0
         end as is_late_delivery
 
-    from orders o
-    left join payments p on o.order_id = p.order_id
-    left join reviews r on o.order_id = r.order_id
-    left join customers_orders c on o.customer_id = c.order_customer_key
+    from orders as o
+    left join payments as p on o.order_id = p.order_id
+    left join reviews as r on o.order_id = r.order_id
+    left join customers_orders as c on o.customer_id = c.order_customer_key
 )
 
 select * from int_orders_enriched

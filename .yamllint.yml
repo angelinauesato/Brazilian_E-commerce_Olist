@@ -1,0 +1,12 @@
+extends: relaxed
+
+ignore: |
+  dbt_packages/
+  target/
+  data/
+  logs/
+  .venv/
+
+rules:
+  line-length:
+    max: 120
